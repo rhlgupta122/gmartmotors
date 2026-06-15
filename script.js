@@ -73,30 +73,6 @@ if (spyTargets.length) {
   spyTargets.forEach((target) => spyObserver.observe(target));
 }
 
-/* --- Animated counters for the stats band --- */
-
-const formatStat = (value, decimals) => {
-  if (decimals > 0) return value.toFixed(decimals);
-  return Math.round(value).toLocaleString('en-IN');
-};
-
-const animateCounter = (el) => {
-  const target = parseFloat(el.dataset.counter);
-  if (Number.isNaN(target)) return;
-  const decimals = parseInt(el.dataset.decimals || '0', 10);
-  const suffix = el.dataset.suffix || '';
-  const duration = 1700;
-  const start = performance.now();
-
-  const tick = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = formatStat(target * eased, decimals) + suffix;
-    if (progress < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-};
-
 /* --- Scroll reveal with staggered children --- */
 
 const revealEls = document.querySelectorAll('.reveal');
@@ -115,9 +91,6 @@ const activate = (el) => {
     window.setTimeout(() => {
       el.classList.add('motion-done');
     }, REVEAL_MS + children.length * STAGGER_MS + 120);
-  }
-  if (!prefersReducedMotion) {
-    el.querySelectorAll('[data-counter]').forEach(animateCounter);
   }
 };
 
@@ -142,7 +115,7 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
 /* --- Pointer tilt + glow tracking on cards --- */
 
 if (finePointer && !prefersReducedMotion) {
-  const tiltCards = document.querySelectorAll('.service-card, .review-card, .faq-card, .team-card, .advantage-card');
+  const tiltCards = document.querySelectorAll('.service-card, .faq-card, .team-card, .advantage-card');
   const MAX_TILT = 5;
 
   tiltCards.forEach((card) => {
