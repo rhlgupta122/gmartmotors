@@ -1289,71 +1289,6 @@ html:not(.js) .section-head h2::after {
   max-width: 70ch;
 }
 
-/* --- GALLERY (staggered asymmetric grid) --- */
-
-.gallery-section {
-  background: var(--bg-1);
-  border-block: 1px solid var(--line-1);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.gallery-item {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line-1);
-  box-shadow: var(--shadow-card);
-  background: var(--bg-2);
-  transition: border-color var(--transition-interactive), box-shadow var(--transition-interactive), transform var(--transition-interactive);
-}
-
-.gallery-item:hover {
-  border-color: rgba(255, 181, 58, 0.45);
-  box-shadow: var(--glow-amber);
-  transform: translateY(-6px);
-}
-
-.gallery-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: transform 700ms var(--ease-out);
-}
-
-.gallery-item:hover img {
-  transform: scale(1.08) rotate(0.5deg);
-}
-
-.gallery-item figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: var(--space-4) var(--space-5);
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(180deg, rgba(5, 8, 14, 0) 0%, rgba(5, 8, 14, 0.92) 100%);
-  transform: translateY(0.4rem);
-  opacity: 0.92;
-  transition: transform var(--transition-interactive), opacity var(--transition-interactive);
-}
-
-.gallery-item:hover figcaption {
-  transform: translateY(0);
-  opacity: 1;
-}
-
 /* --- REVIEWS --- */
 
 .reviews-section {
@@ -2171,16 +2106,6 @@ html:not(.js) .section-head h2::after {
   .service-card { grid-column: span 2; }
   .service-card:nth-child(1) { grid-column: span 4; }
   .service-card:nth-child(4) { grid-column: span 4; }
-
-  /* Staggered gallery */
-  .gallery-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .gallery-item:nth-child(1) { grid-column: span 7; }
-  .gallery-item:nth-child(2) { grid-column: span 5; }
-  .gallery-item:nth-child(3) { grid-column: span 5; }
-  .gallery-item:nth-child(4) { grid-column: span 7; }
 
   .promise-shell {
     grid-template-columns: auto 1fr;
