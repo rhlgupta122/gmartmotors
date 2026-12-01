@@ -5,7 +5,7 @@ Single-page marketing website for GMART MOTORS, built with plain HTML, CSS, and 
 ## Files
 - `index.html` — full single-page site
 - `site.css` — compiled Tailwind styles for the page
-- `script.js` — header border on scroll, mobile menu and route line animation
+- `script.js` — mobile menu
 - `robots.txt` and `sitemap.xml` — SEO support files
 - `CNAME` — custom domain configuration for GitHub Pages
 - `images/logo-placeholder-note.txt` — note for replacing the placeholder/logo treatment later

@@ -38,7 +38,7 @@ jobs:
           mkdir -p site/images
           cp index.html site.css script.js favicon.svg favicon.ico robots.txt sitemap.xml CNAME site/
           touch site/.nojekyll
-          cp images/gmart-logo-icon.png images/gmart-logo-round.png images/gmart-logo.webp images/gmart-hero-gearbox.webp images/gmart-fleet-trucks.webp images/gmart-service-*.webp site/images/
+          cp images/gmart-logo-icon.png images/gmart-logo-round.png images/gmart-logo.webp images/gmart-hz-*.webp site/images/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
